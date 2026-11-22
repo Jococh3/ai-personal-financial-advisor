@@ -65,7 +65,7 @@ The server uses synthetic financial data. Network access controls and authentica
 
 ## Validation
 
-I ran six automated correctness tests, all of which passed on Jetstream2.
+I previously ran six validation tests on Jetstream2. On November 21, 2026, I ran the expanded suite in a Windows clone with the BankSim dataset: **12 tests passed, one PySpark runtime test was skipped because PySpark was not installed, and no tests failed**. The Spark runtime test still needs to be rerun on Jetstream2.
 
 I also verified distributed Spark task execution across both worker VMs and successful financial tool invocation through MCP.
 
@@ -77,6 +77,18 @@ I also verified distributed Spark task execution across both worker VMs and succ
 - `benchmarks/` — Recorded benchmark measurements and analysis
 - `results/` — Example financial reporting output
 - `requirements*.txt` — Python dependencies
+
+
+## Current deployment and handoff (November 21, 2026)
+
+The HTTP MCP service was confirmed **active and enabled** on our Jetstream2 master, listening on the private endpoint `http://10.4.36.195:8000/mcp`. I successfully invoked both tools through the running server on November 21: `get_customer_spending` returned $4,597.04 for synthetic customer `'C1000148617'`, and `summarize_category` returned 505,119 transactions totaling $13,617,092.46 for `'es_transportation'`. Neither call returned an MCP error.
+
+The current repository also includes Matthew's merged LangGraph/Celery agent implementation. The later Django/RAG and FastAPI contributions reported by other teammates had not yet been integrated into the GitHub `main` branch at the time of this update. We still need to verify the complete frontend-to-agent-to-model workflow before describing the full application as finished.
+
+- [Jetstream2 MCP service handoff and exact tool-call test](docs/mcp_service_handoff.md)
+- [Verified results, integration status, and remaining project work](docs/project_readiness_2026-11-21.md)
+
+The HTTP endpoint is not authenticated. Access must remain restricted to approved private-network clients or SSH tunnels, and shared temporary SSH credentials should be rotated before the final handoff.
 
 ## Project Scope
 
