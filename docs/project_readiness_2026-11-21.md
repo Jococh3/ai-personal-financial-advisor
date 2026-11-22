@@ -18,7 +18,7 @@ For one million rows, the two-worker Spark run was about **1.14x faster** than t
 
 I also deployed the financial tools via an HTTP MCP endpoint. On November 21, we confirmed that the service was active and enabled, and both `get_customer_spending` and `summarize_category` returned successful live results. The detailed command and responses are documented in `docs/mcp_service_handoff.md`.
 
-The Windows clone passed 12 tests; one PySpark-only runtime test was skipped because PySpark was not installed there. Additional testing should run on Jetstream2.
+The Windows clone passed 12 tests; one PySpark-only runtime test was skipped because PySpark was not installed there. **Follow-up (November 22 UTC / November 21 Pacific):** After syncing the GitHub clone and copying the ignored local BankSim CSV, I ran the entire suite with PySpark 3.5.6 on the Jetstream2 master: **13 tests passed, zero skipped, zero failures**, including the Spark runtime comparison. The test also emitted non-fatal native Hadoop, Pandas deprecation and socket-resource warnings.
 
 ## Team components and evidence boundaries
 
