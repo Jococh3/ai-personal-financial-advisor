@@ -65,7 +65,7 @@ The server uses synthetic financial data. Network access controls and authentica
 
 ## Validation
 
-I previously ran six validation tests on Jetstream2. On November 21, 2026, I ran the expanded suite in a Windows clone with the BankSim dataset: **12 tests passed, one PySpark runtime test was skipped because PySpark was not installed, and no tests failed**. The Spark runtime test still needs to be rerun on Jetstream2.
+I previously ran six validation tests on Jetstream2. On November 21, 2026, I ran the expanded suite in a Windows clone with the BankSim dataset: **12 tests passed, one PySpark runtime test was skipped because PySpark was not installed, and no tests failed**. On November 22 UTC (November 21 Pacific), I reran the full expanded suite on the Jetstream2 master with PySpark 3.5.6: **all 13 tests passed, zero skipped, zero failures**. This included the Spark-versus-Pandas aggregation correctness test.
 
 I also verified distributed Spark task execution across both worker VMs and successful financial tool invocation through MCP.
 
