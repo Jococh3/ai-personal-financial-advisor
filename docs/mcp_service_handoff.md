@@ -96,7 +96,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-With the original BankSim CSV copied locally to `data/bs140513_032310.csv`, the November 21 test run reported **12 passed, one skipped (PySpark absent), zero failures**. The CSV is intentionally excluded from Git. Run the Spark runtime test separately on a configured Spark environment; a Windows test skip is not a Spark validation.
+With the original BankSim CSV copied locally to `data/bs140513_032310.csv`, the November 21 test run reported **12 passed, one skipped (PySpark absent), zero failures**. The CSV is intentionally excluded from Git. **Follow-up verification (November 22 UTC / November 21 Pacific):** I ran the full test suite from the Jetstream2 GitHub clone using the existing virtual environment's PySpark 3.5.6 and a local copy of the BankSim CSV. All **13 tests passed; zero skipped and zero failures**. The Spark test executed successfully in this environment. Native Hadoop library, Pandas deprecation, and socket resource warnings appeared without failing the suite. This test checks Spark/Pandas output consistency; it is not a substitute for a multi-worker performance run.
 
 ## Before the December 1 handoff
 
@@ -104,7 +104,7 @@ With the original BankSim CSV copied locally to `data/bs140513_032310.csv`, the 
 - [x] HTTP MCP service active and enabled on master
 - [x] Two live MCP calls succeeded
 - [x] Twelve local tests passed
-- [ ] Run PySpark runtime test on Jetstream2 after syncing latest tests
+- [x] Run PySpark runtime test on Jetstream2 after syncing latest tests (13/13 passed on November 22 UTC)
 - [ ] Confirm teammate tool calls through SSH tunnel or on their approved VM
 - [ ] Rotate shared SSH password and distribute new access securely
 - [ ] Check master VM expiration, state and post-reboot recovery
